@@ -12,7 +12,7 @@ public class PlayerCombat : NetworkBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            TryAttack();
+            // TryAttack();
         }
     }
 
