@@ -1,20 +1,25 @@
 using UnityEngine;
 
+// Отвечает за выбор точки спавна игроков на сцене
 public class PlayerSpawnManager : MonoBehaviour
 {
-    public static PlayerSpawnManager Instance;
+    public static PlayerSpawnManager Instance; // глобальный доступ к менеджеру
 
-    [SerializeField] private Transform[] _spawnPoints;
+    [SerializeField] private Transform[] _spawnPoints; // массив точек спавна
 
-    private int _lastIndex = -1;
+    private int _lastIndex = -1; // индекс последней использованной точки
+
 
     private void Awake()
     {
+        // сохраняем ссылку на единственный экземпляр
         Instance = this;
     }
 
+    // Возвращает случайную позицию для спавна игрока
     public Vector3 GetSpawnPosition()
     {
+        // проверка, что точки заданы
         if (_spawnPoints == null || _spawnPoints.Length == 0)
         {
             Debug.LogError("No spawn points set!");
@@ -23,6 +28,7 @@ public class PlayerSpawnManager : MonoBehaviour
 
         int index;
 
+        // выбираем случайную точку, отличную от предыдущей
         do
         {
             index = Random.Range(0, _spawnPoints.Length);
