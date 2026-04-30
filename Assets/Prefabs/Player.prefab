@@ -675,7 +675,6 @@ GameObject:
   - component: {fileID: 7209170144189568291}
   - component: {fileID: 5607754040319111771}
   - component: {fileID: 3207659383586865608}
-  - component: {fileID: 6761988544343547098}
   - component: {fileID: 6117055621227373990}
   - component: {fileID: -2647804923966399495}
   m_Layer: 0
@@ -774,7 +773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df0f46c14c3828140abb41cc3a8fb73f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 3
+  _componentIndexCache: 2
   _addedNetworkObject: {fileID: 6117055621227373990}
   _networkObjectCache: {fileID: 6117055621227373990}
   _distance: 6
@@ -793,7 +792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd8d82729d005c4781f34a98be87c1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 4
+  _componentIndexCache: 3
   _addedNetworkObject: {fileID: 6117055621227373990}
   _networkObjectCache: {fileID: 6117055621227373990}
   _projectilePrefab: {fileID: 5443908711504927853, guid: f3d79fb17be967f4d95a3e48c095de01, type: 3}
@@ -812,7 +811,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd5aa3f9aeb303a40a715bacca5bc6f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 5
+  _componentIndexCache: 4
   _addedNetworkObject: {fileID: 6117055621227373990}
   _networkObjectCache: {fileID: 6117055621227373990}
   _shooting: {fileID: 7209170144189568291}
@@ -829,57 +828,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4439bca413314c64fbd6edd12368d944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 6
+  _componentIndexCache: 5
   _addedNetworkObject: {fileID: 6117055621227373990}
   _networkObjectCache: {fileID: 6117055621227373990}
   _player: {fileID: 6095611995051773367}
   _text: {fileID: 3846305543422123632}
---- !u!114 &6761988544343547098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8848429397026156866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 7
-  _addedNetworkObject: {fileID: 6117055621227373990}
-  _networkObjectCache: {fileID: 6117055621227373990}
-  _componentConfiguration: 1
-  _synchronizeParent: 0
-  _packing:
-    Position: 1
-    Rotation: 1
-    Scale: 0
-  _useScaledTime: 1
-  _interpolation: 2
-  _extrapolation: 2
-  _enableTeleport: 0
-  _teleportThreshold: 1
-  _clientAuthoritative: 0
-  _sendToOwner: 1
-  _interval: 1
-  _synchronizePosition: 1
-  _positionSensitivity: 0.001
-  _positionSnapping:
-    X: 0
-    Y: 0
-    Z: 0
-  _synchronizeRotation: 1
-  _rotationSnapping:
-    X: 0
-    Y: 0
-    Z: 0
-  _synchronizeScale: 0
-  _scaleSensitivity: 0.001
-  _scaleSnapping:
-    X: 0
-    Y: 0
-    Z: 0
 --- !u!114 &6117055621227373990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -901,12 +854,11 @@ MonoBehaviour:
   NetworkBehaviours:
   - {fileID: 6095611995051773367}
   - {fileID: 3695724019931870879}
-  - {fileID: 0}
   - {fileID: 7068896875633699310}
   - {fileID: 7209170144189568291}
   - {fileID: 5607754040319111771}
   - {fileID: 3207659383586865608}
-  - {fileID: 6761988544343547098}
+  - {fileID: -2647804923966399495}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -917,7 +869,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584240558588473113
+  _initializedTimestamp: -8584240501645976768
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -957,9 +909,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0315315b1e709104f8a441e3f232b4ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 6
   _addedNetworkObject: {fileID: 6117055621227373990}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 6117055621227373990}
   _speed: 5
   _gravity: -9.81
 --- !u!1 &8860119648484042959

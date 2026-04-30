@@ -61,8 +61,9 @@ public class PlayerMovementPredicted : NetworkBehaviour
         if (_player == null || !_player.IsAlive.Value)
             return;
 
-        // ВЛАДЕЛЕЦ отправляет input
-        if (base.Owner.IsLocalClient)
+        MoveData md = default;
+
+        if (base.IsOwner)
         {
             float h = Input.GetAxisRaw("Horizontal");
             float v = Input.GetAxisRaw("Vertical");
@@ -76,19 +77,15 @@ public class PlayerMovementPredicted : NetworkBehaviour
                 forward.Normalize();
             }
 
-            MoveData md = new MoveData
+            md = new MoveData
             {
                 Horizontal = h,
                 Vertical = v,
                 Forward = forward
             };
+        }
 
-            Replicate(md);
-        }
-        else
-        {
-            Replicate(default);
-        }
+        Replicate(md);
     }
 
     [Replicate]
@@ -100,10 +97,9 @@ public class PlayerMovementPredicted : NetworkBehaviour
         if (_cc == null || !_cc.enabled)
             return;
 
-        if (!_player.IsAlive.Value)
+        if (_player == null || !_player.IsAlive.Value)
             return;
 
-        // поворот
         if (md.Forward.sqrMagnitude > 0.001f)
             transform.rotation = Quaternion.LookRotation(md.Forward);
 
@@ -119,6 +115,11 @@ public class PlayerMovementPredicted : NetworkBehaviour
 
         if (_cc.isGrounded)
             _verticalVelocity = 0f;
+
+        if (base.IsServerInitialized)
+        {
+            SendStateObserversRpc(transform.position, transform.rotation);
+        }
     }
 
     [Reconcile]
@@ -138,6 +139,7 @@ public class PlayerMovementPredicted : NetworkBehaviour
 
     public override void CreateReconcile()
     {
+        // отправляем текущую позицию (как есть)
         ReconcileData rd = new ReconcileData
         {
             Position = transform.position,
@@ -145,5 +147,22 @@ public class PlayerMovementPredicted : NetworkBehaviour
         };
 
         Reconcile(rd);
+    }
+
+    [ObserversRpc]
+    private void SendStateObserversRpc(Vector3 pos, Quaternion rot)
+    {
+        // не трогаем локального владельца
+        if (base.IsOwner)
+            return;
+
+        if (_cc != null)
+            _cc.enabled = false;
+
+        transform.position = pos;
+        transform.rotation = rot;
+
+        if (_cc != null)
+            _cc.enabled = true;
     }
 }
