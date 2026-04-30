@@ -21,12 +21,12 @@ public class PlayerNetwork : NetworkBehaviour
             HP.Value = 100;
             IsAlive.Value = true;
 
-            transform.position = PlayerSpawnManager.Instance.GetSpawnPosition();
+            StartCoroutine(SetSpawnPositionDelayed());
         }
 
         if (base.Owner.IsLocalClient)
         {
-            SubmitNicknameServerRpc(ConnectionUI.PlayerNickname);
+            StartCoroutine(SendNicknameDelayed());
         }
 
         // подписки
@@ -92,13 +92,34 @@ public class PlayerNetwork : NetworkBehaviour
     [ObserversRpc]
     private void TeleportObserversRpc(Vector3 pos)
     {
+        var cc = GetComponent<CharacterController>();
+
+        if (cc != null)
+            cc.enabled = false;
+
         transform.position = pos;
 
-        var cc = GetComponent<CharacterController>();
         if (cc != null)
-        {
-            cc.enabled = false;
             cc.enabled = true;
+    }
+
+    private IEnumerator SendNicknameDelayed()
+    {
+        yield return new WaitForSeconds(0.2f);
+
+        SubmitNicknameServerRpc(ConnectionUI.PlayerNickname);
+    }
+
+    private IEnumerator SetSpawnPositionDelayed()
+    {
+        yield return null; // подождать 1 кадр
+
+        if (PlayerSpawnManager.Instance == null)
+        {
+            Debug.LogError("SpawnManager not found!");
+            yield break;
         }
+
+        transform.position = PlayerSpawnManager.Instance.GetSpawnPosition();
     }
 }

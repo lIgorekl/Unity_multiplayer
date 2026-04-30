@@ -1,6 +1,7 @@
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using UnityEngine;
+using FishNet;
 
 public class PlayerShooting : NetworkBehaviour
 {
@@ -24,6 +25,7 @@ public class PlayerShooting : NetworkBehaviour
 
     private void Update()
     {
+        if (_player == null) return;
         if (!_player.IsAlive.Value) return;
         if (!base.IsOwner) return;
 
@@ -50,7 +52,7 @@ public class PlayerShooting : NetworkBehaviour
         var go = Instantiate(_projectilePrefab, pos + dir, Quaternion.LookRotation(dir));
         go.GetComponent<Projectile>().Initialize(dir);
 
-        base.Spawn(go);
+        InstanceFinder.ServerManager.Spawn(go);
     }
 
     public int GetAmmo()

@@ -26,6 +26,17 @@ public class PlayerCamera : NetworkBehaviour
 
         _cam = Camera.main;
 
+        if (_cam == null)
+        {
+            Debug.LogError("Camera not found!");
+            return;
+        }
+
+        // ПРИВЯЗКА КАМЕРЫ К ИГРОКУ
+        _cam.transform.SetParent(transform);
+        _cam.transform.localPosition = new Vector3(0, 2, -6);
+        _cam.transform.localRotation = Quaternion.identity;
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }

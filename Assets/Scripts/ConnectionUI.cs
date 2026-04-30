@@ -16,7 +16,7 @@ public class ConnectionUI : MonoBehaviour
         InstanceFinder.ServerManager.StartConnection();
         InstanceFinder.ClientManager.StartConnection();
 
-        Invoke(nameof(InitServerSystems), 0.1f);
+        InstanceFinder.ServerManager.OnServerConnectionState += OnServerStarted;
 
         _menuRoot.SetActive(false);
     }
@@ -43,5 +43,13 @@ public class ConnectionUI : MonoBehaviour
         var manager = FindObjectOfType<PickupManager>();
         if (manager != null)
             manager.ForceSpawn();
+    }
+
+    private void OnServerStarted(FishNet.Transporting.ServerConnectionStateArgs args)
+    {
+        if (args.ConnectionState != FishNet.Transporting.LocalConnectionState.Started)
+            return;
+
+        InitServerSystems();
     }
 }
