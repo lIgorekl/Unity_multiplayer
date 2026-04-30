@@ -1,45 +1,32 @@
-using Unity.Netcode;
+using FishNet.Object;
 using UnityEngine;
 
-// Отвечает за поведение аптечки: лечение игрока и её удаление/респавн
 public class HealthPickup : NetworkBehaviour
 {
-    [SerializeField] private int _healAmount = 40; // количество HP, которое восстанавливает аптечка
+    [SerializeField] private int _heal = 40;
 
-    private PickupManager _manager;        // ссылка на менеджер аптечек (для респавна)
-    private Vector3 _spawnPosition;        // позиция, где была заспавнена аптечка
+    private PickupManager _manager;
+    private Vector3 _pos;
 
-
-    // Инициализация аптечки (передаётся менеджер и запоминается позиция)
-    public void Init(PickupManager manager)
+    public void Init(PickupManager m)
     {
-        _manager = manager;
-        _spawnPosition = transform.position;
+        _manager = m;
+        _pos = transform.position;
     }
 
-    // Срабатывает при входе другого объекта в триггер аптечки
     private void OnTriggerEnter(Collider other)
     {
-        // вся логика только на сервере
-        if (!IsServer) return;
+        if (!base.IsServerInitialized) return;
 
-        // проверяем, что это игрок
         var player = other.GetComponent<PlayerNetwork>();
         if (player == null) return;
 
-        // мёртвый игрок не может подбирать аптечки
         if (!player.IsAlive.Value) return;
-
-        // если HP уже полный — не лечим
         if (player.HP.Value >= 100) return;
 
-        // увеличиваем HP, но не выше 100
-        player.HP.Value = Mathf.Min(100, player.HP.Value + _healAmount);
+        player.HP.Value = Mathf.Min(100, player.HP.Value + _heal);
 
-        // уведомляем менеджер, чтобы он позже заспавнил аптечку снова
-        _manager.OnPickedUp(_spawnPosition);
-
-        // удаляем аптечку из сети
-        NetworkObject.Despawn(true);
+        _manager.OnPickedUp(_pos);
+        base.Despawn(gameObject);
     }
 }

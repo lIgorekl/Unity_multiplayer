@@ -1,106 +1,70 @@
-using Unity.Collections;
-using Unity.Netcode;
+using FishNet.Object;
+using FishNet.Object.Synchronizing;
 using UnityEngine;
 using System.Collections;
-using Unity.Netcode.Components;
 
-// Отвечает за сетевое состояние игрока: HP, ник, смерть, респавн и синхронизацию
 public class PlayerNetwork : NetworkBehaviour
 {
-    [SerializeField] private GameObject _model; // модель игрока (включается/выключается при смерти)
+    [SerializeField] private GameObject _model;
 
-    private NetworkTransform _networkTransform; // компонент синхронизации позиции
+    // ===== SyncTypes =====
 
+    public readonly SyncVar<string> Nickname = new();
+    public readonly SyncVar<int> HP = new();
+    public readonly SyncVar<bool> IsAlive = new();
+    public readonly SyncVar<float> RespawnTime = new();
 
-    private void Awake()
+    public override void OnStartNetwork()
     {
-        _networkTransform = GetComponent<NetworkTransform>();
-    }
-
-
-    // ник игрока (виден всем, меняется только сервером)
-    public NetworkVariable<FixedString32Bytes> Nickname = new(
-        default,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
-    // здоровье игрока
-    public NetworkVariable<int> HP = new(
-        100,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
-    // жив ли игрок
-    public NetworkVariable<bool> IsAlive = new(
-        true,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
-    // таймер респавна (виден только владельцу)
-    public NetworkVariable<float> RespawnTime = new(
-        0f,
-        NetworkVariableReadPermission.Owner,
-        NetworkVariableWritePermission.Server
-    );
-
-
-    // Вызывается при появлении игрока в сети
-    public override void OnNetworkSpawn()
-    {
-        // сервер задаёт стартовую позицию
-        if (IsServer)
+        if (base.IsServerInitialized)
         {
+            HP.Value = 100;
+            IsAlive.Value = true;
+
             transform.position = PlayerSpawnManager.Instance.GetSpawnPosition();
         }
 
-        // владелец отправляет свой ник на сервер
-        if (IsOwner)
+        if (base.Owner.IsLocalClient)
         {
             SubmitNicknameServerRpc(ConnectionUI.PlayerNickname);
         }
 
-        // подписка на изменения сетевых переменных
-        HP.OnValueChanged += OnHpChanged;
-        IsAlive.OnValueChanged += OnIsAliveChanged;
+        // подписки
+        HP.OnChange += OnHpChanged;
+        IsAlive.OnChange += OnIsAliveChanged;
     }
 
+    public override void OnStopNetwork()
+    {
+        HP.OnChange -= OnHpChanged;
+        IsAlive.OnChange -= OnIsAliveChanged;
+    }
 
-    // Отправка ника на сервер
     [ServerRpc(RequireOwnership = false)]
     private void SubmitNicknameServerRpc(string nickname)
     {
-        // нормализация ника
-        string safeValue = string.IsNullOrWhiteSpace(nickname)
-            ? $"Player_{OwnerClientId}"
+        string safe = string.IsNullOrWhiteSpace(nickname)
+            ? $"Player_{OwnerId}"
             : nickname.Trim();
 
-        Nickname.Value = safeValue;
+        Nickname.Value = safe;
     }
 
-
-    // Обработка изменения HP (сервер запускает смерть)
-    private void OnHpChanged(int oldValue, int newValue)
+    private void OnHpChanged(int prev, int next, bool asServer)
     {
-        // только сервер управляет логикой смерти
-        if (!IsServer) return;
+        if (!asServer) return;
 
-        if (newValue <= 0 && IsAlive.Value)
+        if (next <= 0 && IsAlive.Value)
         {
             IsAlive.Value = false;
             StartCoroutine(RespawnRoutine());
         }
     }
 
-
-    // Корутина респавна игрока
     private IEnumerator RespawnRoutine()
     {
         float timer = 3f;
 
-        // обратный отсчёт до респавна
         while (timer > 0f)
         {
             RespawnTime.Value = timer;
@@ -110,47 +74,26 @@ public class PlayerNetwork : NetworkBehaviour
 
         RespawnTime.Value = 0f;
 
-        // получаем точку респавна
-        Vector3 spawnPos = PlayerSpawnManager.Instance.GetSpawnPosition();
+        Vector3 pos = PlayerSpawnManager.Instance.GetSpawnPosition();
 
-        // перемещаем игрока
-        transform.position = spawnPos;
-        TeleportClientRpc(spawnPos);
+        transform.position = pos;
+        TeleportObserversRpc(pos);
 
-        // восстанавливаем состояние
         HP.Value = 100;
         IsAlive.Value = true;
     }
 
-
-    // Отписка от событий при удалении объекта
-    public override void OnNetworkDespawn()
+    private void OnIsAliveChanged(bool prev, bool next, bool asServer)
     {
-        HP.OnValueChanged -= OnHpChanged;
-        IsAlive.OnValueChanged -= OnIsAliveChanged;
+        if (_model != null)
+            _model.SetActive(next);
     }
 
-
-    // Включает/выключает модель при смерти/возрождении
-    private void OnIsAliveChanged(bool oldValue, bool newValue)
-    {
-        if (_model == null)
-        {
-            Debug.LogError("Model not assigned!");
-            return;
-        }
-
-        _model.SetActive(newValue);
-    }
-
-
-    // Принудительная синхронизация позиции на клиентах (фикс телепорта)
-    [ClientRpc]
-    private void TeleportClientRpc(Vector3 pos)
+    [ObserversRpc]
+    private void TeleportObserversRpc(Vector3 pos)
     {
         transform.position = pos;
 
-        // перезапуск CharacterController, чтобы избежать багов с коллизией
         var cc = GetComponent<CharacterController>();
         if (cc != null)
         {

@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 2336661203
+  GlobalObjectIdHash: 2296534256
   InScenePlacedSourceGlobalObjectIdHash: 2296534256
   DeferredDespawnTick: 0
   Ownership: 1
@@ -148,7 +148,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd121a4095d6667458bf1e4e94198040, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _speed: 18
   _damage: 20
 --- !u!114 &4648842787938210160

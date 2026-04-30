@@ -1,53 +1,34 @@
-using Unity.Netcode;
+using FishNet.Object;
 using UnityEngine;
 
-// Отвечает за поведение снаряда: движение и нанесение урона при столкновении
 public class Projectile : NetworkBehaviour
 {
-    [SerializeField] private float _speed = 18f; // скорость полёта снаряда
-    [SerializeField] private int _damage = 20;   // урон при попадании
+    [SerializeField] private float _speed = 18f;
+    [SerializeField] private int _damage = 20;
 
-    private Vector3 _direction; // направление движения
+    private Vector3 _dir;
 
-
-    // Двигает снаряд вперёд
-    private void Update()
-    {
-        // движение рассчитывается только на сервере
-        if (!IsServer) return;
-
-        transform.position += _direction * _speed * Time.deltaTime;
-    }
-
-    public override void OnNetworkSpawn()
-    {
-        // можно использовать для инициализации при необходимости
-    }
-
-    // Устанавливает направление полёта снаряда
     public void Initialize(Vector3 dir)
     {
-        _direction = dir;
+        _dir = dir;
     }
 
-    // Обработка столкновения с объектами
+    private void Update()
+    {
+        if (!base.IsServerInitialized) return;
+
+        transform.position += _dir * _speed * Time.deltaTime;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        // вся логика только на сервере
-        if (!IsServer) return;
+        if (!base.IsServerInitialized) return;
 
-        // проверяем, попали ли в игрока
         var target = other.GetComponent<PlayerNetwork>();
         if (target == null) return;
 
-        // не наносим урон самому себе
-        if (target.OwnerClientId == OwnerClientId) return;
+        target.HP.Value = Mathf.Max(0, target.HP.Value - _damage);
 
-        // уменьшаем HP, но не ниже 0
-        int newHp = Mathf.Max(0, target.HP.Value - _damage);
-        target.HP.Value = newHp;
-
-        // удаляем снаряд из сети
-        NetworkObject.Despawn(true);
+        base.Despawn(gameObject);
     }
 }

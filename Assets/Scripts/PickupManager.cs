@@ -1,69 +1,44 @@
-using Unity.Netcode;
 using UnityEngine;
 using System.Collections;
+using FishNet;
+using FishNet.Object;
 
-// Отвечает за спавн аптечек, их респавн после подбора и управление точками появления
 public class PickupManager : MonoBehaviour
 {
-    [SerializeField] private GameObject _pickupPrefab;   // префаб аптечки
-    [SerializeField] private Transform[] _spawnPoints;   // точки спавна аптечек
-    [SerializeField] private float _respawnDelay = 10f;  // задержка перед респавном
+    [SerializeField] private GameObject _prefab;
+    [SerializeField] private Transform[] _points;
+    [SerializeField] private float _delay = 10f;
 
-    // При старте сервера создаём все аптечки
     private void Start()
     {
-        // выполняется только на сервере
-        if (NetworkManager.Singleton != null &&
-            NetworkManager.Singleton.IsServer)
-        {
-            SpawnAll();
-        }
+        if (!InstanceFinder.IsServer) return;
+        SpawnAll();
     }
 
-    // Вызывается аптечкой при подборе — запускает респавн
-    public void OnPickedUp(Vector3 position)
+    public void OnPickedUp(Vector3 pos)
     {
-        StartCoroutine(Respawn(position));
+        StartCoroutine(Respawn(pos));
     }
 
-    // Ждёт время и заново создаёт аптечку
     private IEnumerator Respawn(Vector3 pos)
     {
-        yield return new WaitForSeconds(_respawnDelay);
-        SpawnPickup(pos);
+        yield return new WaitForSeconds(_delay);
+        Spawn(pos);
     }
 
-    // Создаёт одну аптечку в указанной позиции
-    private void SpawnPickup(Vector3 pos)
+    private void Spawn(Vector3 pos)
     {
-        if (_pickupPrefab == null)
-        {
-            Debug.LogError("Pickup prefab not assigned!");
-            return;
-        }
-
-        // создаём объект аптечки
-        var go = Instantiate(_pickupPrefab, pos, Quaternion.identity);
-
-        // передаём ссылку на менеджер
+        var go = Instantiate(_prefab, pos, Quaternion.identity);
         go.GetComponent<HealthPickup>().Init(this);
-
-        // спавним в сеть (важно: только сервер)
-        go.GetComponent<NetworkObject>().Spawn();
+        InstanceFinder.ServerManager.Spawn(go);
     }
 
-    // Спавнит аптечки во всех точках
     private void SpawnAll()
     {
-        foreach (var point in _spawnPoints)
-        {
-            SpawnPickup(point.position);
-        }
-
-        Debug.Log("SpawnAll called, points: " + _spawnPoints.Length);
+        foreach (var p in _points)
+            Spawn(p.position);
     }
 
-    // Принудительный запуск спавна (например, после старта Host)
     public void ForceSpawn()
     {
         SpawnAll();

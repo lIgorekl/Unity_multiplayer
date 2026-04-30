@@ -672,7 +672,6 @@ GameObject:
   - component: {fileID: 7697646687553084022}
   - component: {fileID: 6095611995051773367}
   - component: {fileID: 3695724019931870879}
-  - component: {fileID: 4080449571539197842}
   - component: {fileID: 6810023309096799071}
   - component: {fileID: 7430712661023994677}
   - component: {fileID: 7068896875633699310}
@@ -787,61 +786,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df3bf5aaa33835b4f96b27208df2a2a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _model: {fileID: 4565231329163092398}
-  Nickname:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue:
-      utf8LengthInBytes: 0
-      bytes:
-        offset0000:
-          byte0000: 0
-          byte0001: 0
-          byte0002: 0
-          byte0003: 0
-          byte0004: 0
-          byte0005: 0
-          byte0006: 0
-          byte0007: 0
-          byte0008: 0
-          byte0009: 0
-          byte0010: 0
-          byte0011: 0
-          byte0012: 0
-          byte0013: 0
-          byte0014: 0
-          byte0015: 0
-        byte0016: 0
-        byte0017: 0
-        byte0018: 0
-        byte0019: 0
-        byte0020: 0
-        byte0021: 0
-        byte0022: 0
-        byte0023: 0
-        byte0024: 0
-        byte0025: 0
-        byte0026: 0
-        byte0027: 0
-        byte0028: 0
-        byte0029: 0
-  HP:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 100
-  IsAlive:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 1
-  RespawnTime:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 0
 --- !u!114 &3695724019931870879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -854,25 +802,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e6c5d3d852ef9e4fa63ba78aa0faab1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
-  _playerNetwork: {fileID: 6095611995051773367}
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
+  _player: {fileID: 0}
   _nicknameText: {fileID: 8747060711828312862}
   _hpText: {fileID: 6990417880527614803}
---- !u!114 &4080449571539197842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8848429397026156866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74972693ac88d564c974b8abb40c0ef6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
-  _playerNetwork: {fileID: 6095611995051773367}
-  _damage: 10
 --- !u!143 &6810023309096799071
 CharacterController:
   m_ObjectHideFlags: 0
@@ -910,7 +845,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5c3196c00f58bd4081a46a7818da759, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _speed: 5
   _gravity: -9.81
 --- !u!114 &7068896875633699310
@@ -925,7 +862,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df0f46c14c3828140abb41cc3a8fb73f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _distance: 6
   _sensitivity: 2
   _minY: -30
@@ -942,16 +881,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd8d82729d005c4781f34a98be87c1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _projectilePrefab: {fileID: 5443908711504927853, guid: f3d79fb17be967f4d95a3e48c095de01, type: 3}
   _firePoint: {fileID: 8518828616678132948}
   _cooldown: 0.4
   _maxAmmo: 10
-  Ammo:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 10
 --- !u!114 &5607754040319111771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -964,7 +900,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd5aa3f9aeb303a40a715bacca5bc6f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _shooting: {fileID: 7209170144189568291}
   _ammoText: {fileID: 8434689984650199737}
 --- !u!114 &3207659383586865608
@@ -979,7 +917,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4439bca413314c64fbd6edd12368d944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   _player: {fileID: 6095611995051773367}
   _text: {fileID: 3846305543422123632}
 --- !u!1 &8860119648484042959

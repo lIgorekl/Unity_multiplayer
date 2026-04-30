@@ -1,5 +1,5 @@
-using Unity.Netcode;
 using UnityEngine;
+using FishNet.Object;
 
 // Отвечает за управление камерой локального игрока (вращение и следование за персонажем)
 public class PlayerCamera : NetworkBehaviour
@@ -16,19 +16,16 @@ public class PlayerCamera : NetworkBehaviour
 
 
     // Инициализация камеры при спавне сетевого объекта
-    public override void OnNetworkSpawn()
+    public override void OnStartNetwork()
     {
-        // если это не наш игрок — отключаем скрипт
-        if (!IsOwner)
+        if (!base.Owner.IsLocalClient)
         {
             enabled = false;
             return;
         }
 
-        // получаем главную камеру сцены
         _cam = Camera.main;
 
-        // блокируем курсор для управления мышью
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
