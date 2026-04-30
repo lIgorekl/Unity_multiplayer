@@ -77,6 +77,8 @@ public class PlayerNetwork : NetworkBehaviour
         Vector3 pos = PlayerSpawnManager.Instance.GetSpawnPosition();
 
         transform.position = pos;
+        
+        // уведомляем клиентов
         TeleportObserversRpc(pos);
 
         HP.Value = 100;

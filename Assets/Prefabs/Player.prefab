@@ -671,13 +671,13 @@ GameObject:
   - component: {fileID: 6095611995051773367}
   - component: {fileID: 3695724019931870879}
   - component: {fileID: 6810023309096799071}
-  - component: {fileID: 7430712661023994677}
   - component: {fileID: 7068896875633699310}
   - component: {fileID: 7209170144189568291}
   - component: {fileID: 5607754040319111771}
   - component: {fileID: 3207659383586865608}
   - component: {fileID: 6761988544343547098}
   - component: {fileID: 6117055621227373990}
+  - component: {fileID: -2647804923966399495}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -762,23 +762,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7430712661023994677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8848429397026156866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5c3196c00f58bd4081a46a7818da759, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 2
-  _addedNetworkObject: {fileID: 6117055621227373990}
-  _networkObjectCache: {fileID: 6117055621227373990}
-  _speed: 5
-  _gravity: -9.81
 --- !u!114 &7068896875633699310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918,7 +901,7 @@ MonoBehaviour:
   NetworkBehaviours:
   - {fileID: 6095611995051773367}
   - {fileID: 3695724019931870879}
-  - {fileID: 7430712661023994677}
+  - {fileID: 0}
   - {fileID: 7068896875633699310}
   - {fileID: 7209170144189568291}
   - {fileID: 5607754040319111771}
@@ -934,7 +917,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584240562692846959
+  _initializedTimestamp: -8584240558588473113
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -962,6 +945,23 @@ MonoBehaviour:
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Scale: {x: 1, y: 1, z: 1}
     IsValid: 1
+--- !u!114 &-2647804923966399495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8848429397026156866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0315315b1e709104f8a441e3f232b4ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 6117055621227373990}
+  _networkObjectCache: {fileID: 0}
+  _speed: 5
+  _gravity: -9.81
 --- !u!1 &8860119648484042959
 GameObject:
   m_ObjectHideFlags: 0
