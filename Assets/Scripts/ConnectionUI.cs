@@ -16,8 +16,6 @@ public class ConnectionUI : MonoBehaviour
         InstanceFinder.ServerManager.StartConnection();
         InstanceFinder.ClientManager.StartConnection();
 
-        InstanceFinder.ServerManager.OnServerConnectionState += OnServerStarted;
-
         _menuRoot.SetActive(false);
     }
 
@@ -34,22 +32,5 @@ public class ConnectionUI : MonoBehaviour
     {
         string raw = _nicknameInput != null ? _nicknameInput.text : "";
         PlayerNickname = string.IsNullOrWhiteSpace(raw) ? "Player" : raw.Trim();
-    }
-
-    private void InitServerSystems()
-    {
-        if (!InstanceFinder.IsServer) return;
-
-        var manager = FindObjectOfType<PickupManager>();
-        if (manager != null)
-            manager.ForceSpawn();
-    }
-
-    private void OnServerStarted(FishNet.Transporting.ServerConnectionStateArgs args)
-    {
-        if (args.ConnectionState != FishNet.Transporting.LocalConnectionState.Started)
-            return;
-
-        InitServerSystems();
     }
 }

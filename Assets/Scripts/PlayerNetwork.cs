@@ -114,7 +114,7 @@ public class PlayerNetwork : NetworkBehaviour
 
     private IEnumerator SetSpawnPositionDelayed()
     {
-        yield return null; // подождать 1 кадр
+        yield return null;
 
         if (PlayerSpawnManager.Instance == null)
         {
@@ -122,6 +122,10 @@ public class PlayerNetwork : NetworkBehaviour
             yield break;
         }
 
-        transform.position = PlayerSpawnManager.Instance.GetSpawnPosition();
+        Vector3 pos = PlayerSpawnManager.Instance.GetSpawnPosition();
+
+        transform.position = pos;
+
+        TeleportObserversRpc(pos);
     }
 }

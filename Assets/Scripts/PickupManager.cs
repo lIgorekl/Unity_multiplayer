@@ -9,10 +9,25 @@ public class PickupManager : MonoBehaviour
     [SerializeField] private Transform[] _points;
     [SerializeField] private float _delay = 10f;
 
-    private void Start()
+    private void OnEnable()
     {
-        if (!InstanceFinder.IsServer) return;
+        InstanceFinder.ServerManager.OnServerConnectionState += OnServerState;
+    }
+
+    private void OnDisable()
+    {
+        if (InstanceFinder.ServerManager != null)
+            InstanceFinder.ServerManager.OnServerConnectionState -= OnServerState;
+    }
+
+    private void OnServerState(FishNet.Transporting.ServerConnectionStateArgs args)
+    {
+        if (args.ConnectionState != FishNet.Transporting.LocalConnectionState.Started)
+            return;
+
         SpawnAll();
+
+        Debug.Log("[PickupManager] Spawned all pickups.");
     }
 
     public void OnPickedUp(Vector3 pos)

@@ -61,6 +61,12 @@ public class PlayerMovementPredicted : NetworkBehaviour
         if (_player == null || !_player.IsAlive.Value)
             return;
 
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsMatchRunning())
+        {
+            return;
+        }
+
         MoveData md = default;
 
         if (base.IsOwner)
@@ -115,11 +121,6 @@ public class PlayerMovementPredicted : NetworkBehaviour
 
         if (_cc.isGrounded)
             _verticalVelocity = 0f;
-
-        if (base.IsServerInitialized)
-        {
-            SendStateObserversRpc(transform.position, transform.rotation);
-        }
     }
 
     [Reconcile]
@@ -147,22 +148,5 @@ public class PlayerMovementPredicted : NetworkBehaviour
         };
 
         Reconcile(rd);
-    }
-
-    [ObserversRpc]
-    private void SendStateObserversRpc(Vector3 pos, Quaternion rot)
-    {
-        // не трогаем локального владельца
-        if (base.IsOwner)
-            return;
-
-        if (_cc != null)
-            _cc.enabled = false;
-
-        transform.position = pos;
-        transform.rotation = rot;
-
-        if (_cc != null)
-            _cc.enabled = true;
     }
 }

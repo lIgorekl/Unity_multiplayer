@@ -27,6 +27,11 @@ public class PlayerShooting : NetworkBehaviour
     {
         if (_player == null) return;
         if (!_player.IsAlive.Value) return;
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsMatchRunning())
+        {
+            return;
+        }
         if (!base.IsOwner) return;
 
         if (Input.GetKeyDown(KeyCode.Space))
