@@ -19,8 +19,10 @@ public struct ReconcileData : IReconcileData
 {
     public Vector3 Position;
     public Quaternion Rotation;
+    public float VerticalVelocity;
 
     private uint _tick;
+
     public void Dispose() { }
     public uint GetTick() => _tick;
     public void SetTick(uint value) => _tick = value;
@@ -133,6 +135,7 @@ public class PlayerMovementPredicted : NetworkBehaviour
 
         transform.position = rd.Position;
         transform.rotation = rd.Rotation;
+        _verticalVelocity = rd.VerticalVelocity;
 
         if (_cc != null)
             _cc.enabled = true;
@@ -144,7 +147,8 @@ public class PlayerMovementPredicted : NetworkBehaviour
         ReconcileData rd = new ReconcileData
         {
             Position = transform.position,
-            Rotation = transform.rotation
+            Rotation = transform.rotation,
+            VerticalVelocity = _verticalVelocity
         };
 
         Reconcile(rd);
