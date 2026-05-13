@@ -55,7 +55,7 @@ public class PlayerShooting : NetworkBehaviour
         Ammo.Value--;
 
         var go = Instantiate(_projectilePrefab, pos + dir, Quaternion.LookRotation(dir));
-        go.GetComponent<Projectile>().Initialize(dir);
+        go.GetComponent<Projectile>().Initialize(dir, _player);
 
         InstanceFinder.ServerManager.Spawn(go);
     }
@@ -63,5 +63,10 @@ public class PlayerShooting : NetworkBehaviour
     public int GetAmmo()
     {
         return Ammo.Value;
+    }
+
+    public void ResetAmmo()
+    {
+        Ammo.Value = _maxAmmo;
     }
 }

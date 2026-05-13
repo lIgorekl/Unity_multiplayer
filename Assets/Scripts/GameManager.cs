@@ -11,6 +11,8 @@ public class GameManager : NetworkBehaviour
 
     [Header("Match Settings")]
     [SerializeField] private int _requiredPlayers = 2;
+    [SerializeField] private float _matchDuration = 60f;
+    [SerializeField] private float _resultsDuration = 5f;
 
     public enum GameState
     {
@@ -21,10 +23,28 @@ public class GameManager : NetworkBehaviour
 
     public readonly SyncVar<GameState> CurrentState = new();
     public readonly SyncVar<int> ConnectedPlayers = new();
+    public readonly SyncVar<float> MatchTimer = new();
 
     private void Awake()
     {
         Instance = this;
+    }
+
+    private void Update()
+    {
+        if (!base.IsServerInitialized)
+            return;
+
+        if (CurrentState.Value != GameState.InProgress)
+            return;
+
+        MatchTimer.Value -= Time.deltaTime;
+
+        if (MatchTimer.Value <= 0f)
+        {
+            MatchTimer.Value = 0f;
+            EndMatch();
+        }
     }
 
     public override void OnStartNetwork()
@@ -90,6 +110,8 @@ public class GameManager : NetworkBehaviour
 
     private void StartMatch()
     {
+        MatchTimer.Value = _matchDuration;
+
         CurrentState.Value = GameState.InProgress;
 
         Debug.Log("[GameManager] Match Started!");
@@ -119,5 +141,64 @@ public class GameManager : NetworkBehaviour
     public int GetRequiredPlayers()
     {
         return _requiredPlayers;
+    }
+
+    private void EndMatch()
+    {
+        CurrentState.Value = GameState.ShowingResults;
+
+        Debug.Log("[GameManager] Match Ended!");
+
+        Invoke(nameof(ResetLobby), _resultsDuration);
+    }
+    
+    private void ResetLobby()
+    {
+        foreach (var conn in InstanceFinder.ServerManager.Clients.Values)
+        {
+            foreach (var nob in conn.Objects)
+            {
+                PlayerNetwork pn = nob.GetComponent<PlayerNetwork>();
+
+                if (pn == null)
+                    continue;
+
+                pn.Score.Value = 0;
+                pn.HP.Value = 100;
+                pn.IsAlive.Value = true;
+
+                PlayerShooting shooting =
+                    pn.GetComponent<PlayerShooting>();
+
+                if (shooting != null)
+                {
+                    shooting.ResetAmmo();
+                }
+
+                Vector3 pos =
+                    PlayerSpawnManager.Instance.GetSpawnPosition();
+
+                // корректный teleport
+                pn.transform.position = pos;
+
+                // sync clients
+                pn.SendTeleport(pos);
+            }
+        }
+
+        MatchTimer.Value = _matchDuration;
+
+        // если игроков достаточно —
+        // сразу новый матч
+        if (ConnectedPlayers.Value >= _requiredPlayers)
+        {
+            StartMatch();
+        }
+        else
+        {
+            CurrentState.Value = GameState.WaitingForPlayers;
+        }
+
+        Debug.Log("[GameManager] Lobby Reset!");
     }
 }

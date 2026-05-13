@@ -31,7 +31,8 @@ public class LobbyUI : MonoBehaviour
         GameManager.GameState state =
             GameManager.Instance.CurrentState.Value;
 
-        if (state == GameManager.GameState.WaitingForPlayers)
+        if (state == GameManager.GameState.WaitingForPlayers &&
+            connected < required)
         {
             _panel.SetActive(true);
 

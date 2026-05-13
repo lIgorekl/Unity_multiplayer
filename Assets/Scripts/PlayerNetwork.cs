@@ -11,6 +11,7 @@ public class PlayerNetwork : NetworkBehaviour
 
     public readonly SyncVar<string> Nickname = new();
     public readonly SyncVar<int> HP = new();
+    public readonly SyncVar<int> Score = new();
     public readonly SyncVar<bool> IsAlive = new();
     public readonly SyncVar<float> RespawnTime = new();
 
@@ -20,6 +21,7 @@ public class PlayerNetwork : NetworkBehaviour
         {
             HP.Value = 100;
             IsAlive.Value = true;
+            Score.Value = 0;
 
             StartCoroutine(SetSpawnPositionDelayed());
         }
@@ -92,7 +94,7 @@ public class PlayerNetwork : NetworkBehaviour
     }
 
     [ObserversRpc]
-    private void TeleportObserversRpc(Vector3 pos)
+    public void TeleportObserversRpc(Vector3 pos)
     {
         var cc = GetComponent<CharacterController>();
 
@@ -126,6 +128,11 @@ public class PlayerNetwork : NetworkBehaviour
 
         transform.position = pos;
 
+        TeleportObserversRpc(pos);
+    }
+
+    public void SendTeleport(Vector3 pos)
+    {
         TeleportObserversRpc(pos);
     }
 }

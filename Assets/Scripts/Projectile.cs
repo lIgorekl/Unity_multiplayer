@@ -7,10 +7,12 @@ public class Projectile : NetworkBehaviour
     [SerializeField] private int _damage = 20;
 
     private Vector3 _dir;
+    private PlayerNetwork _owner;
 
-    public void Initialize(Vector3 dir)
+    public void Initialize(Vector3 dir, PlayerNetwork owner)
     {
         _dir = dir;
+        _owner = owner;
     }
 
     private void Update()
@@ -28,6 +30,11 @@ public class Projectile : NetworkBehaviour
         if (target == null) return;
 
         target.HP.Value = Mathf.Max(0, target.HP.Value - _damage);
+
+        if (_owner != null)
+        {
+            _owner.Score.Value += 10;
+        }
 
         base.Despawn(gameObject);
     }
